@@ -3,7 +3,20 @@
 int main(void)
 {
     int n;
-    scanf("%d", &n);
-    /* TODO: n が負なら NG、そうでなければ 1+2+...+n を for 文で計算して表示 */
+    if (scanf("%d", &n) != 1)
+    {
+        return 1;
+    }
+
+    if (n < 0)
+    {
+        printf("NG");
+    }
+    else
+    {
+        long long sum = (long long)n * (n + 1) / 2;
+        printf("%lld", sum);
+    }
+
     return 0;
 }
